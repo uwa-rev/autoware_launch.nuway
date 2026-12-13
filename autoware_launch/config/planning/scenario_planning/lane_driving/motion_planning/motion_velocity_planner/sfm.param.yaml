@@ -2,7 +2,7 @@
   ros__parameters:
     sfm:
       # crowd_matching | classical | crowd_only | following_only | classical_following | crowd_matching_pid
-      mode: "crowd_matching"
+      mode: "crowd_matching_pid"
 
       desired_velocity: 1.39        # m/s (5 km/h campus speed)
       relaxation_time: 2.0          # s
