@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<launch>
+  <arg name="vehicle_id" default="$(env VEHICLE_ID default)"/>
+
+  <!-- Joint states for robot_state_publisher, articulation taken from the steering report -->
+  <node pkg="fel150_sim_vehicle_description" exec="joint_publisher" name="joint_publisher" output="screen"/>
+</launch>

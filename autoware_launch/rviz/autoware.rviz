@@ -19,7 +19,7 @@ Panels:
   - Class: AutowareDateTimePanel
     Name: AutowareDateTimePanel
   - Class: rviz_plugins::AutowareStatePanel
-    Name: AutowareStatePanel
+    Name: StatePanel
   - Class: rviz_plugins/ControlModeDisplay
     Name: ControlModeDisplay
 Visualization Manager:

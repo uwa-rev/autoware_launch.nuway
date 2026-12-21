@@ -1,0 +1,12 @@
+/**:
+  ros__parameters:
+    wheel_radius: 0.63
+    wheel_width: 0.442
+    wheel_base: 3.0
+    wheel_tread: 1.8602
+    front_overhang: 2.5 #3.3
+    rear_overhang: 1.8
+    left_overhang: 0.2799
+    right_overhang: 0.4536
+    vehicle_height: 3.426
+    max_steer_angle: 0.698132 # 40 degrees, articulation joint

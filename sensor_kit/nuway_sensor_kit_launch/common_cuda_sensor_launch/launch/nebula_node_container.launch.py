@@ -159,15 +159,15 @@ def launch_setup(context, *args, **kwargs):
 
     cropbox_parameters = create_parameter_dict("input_frame", "output_frame")
     cropbox_parameters["negative"] = True
-    cropbox_parameters["processing_time_threshold_sec"] = 0.01
+    # cropbox_parameters["processing_time_threshold_sec"] = 0.01
 
     vehicle_info = get_vehicle_info(context)
-    # cropbox_parameters["min_x"] = vehicle_info["min_longitudinal_offset"]
-    # cropbox_parameters["max_x"] = vehicle_info["max_longitudinal_offset"]
-    # cropbox_parameters["min_y"] = vehicle_info["min_lateral_offset"]
-    # cropbox_parameters["max_y"] = vehicle_info["max_lateral_offset"]
-    # cropbox_parameters["min_z"] = vehicle_info["min_height_offset"]
-    # cropbox_parameters["max_z"] = vehicle_info["max_height_offset"]
+    cropbox_parameters["min_x"] = vehicle_info["min_longitudinal_offset"]
+    cropbox_parameters["max_x"] = vehicle_info["max_longitudinal_offset"]
+    cropbox_parameters["min_y"] = vehicle_info["min_lateral_offset"]
+    cropbox_parameters["max_y"] = vehicle_info["max_lateral_offset"]
+    cropbox_parameters["min_z"] = vehicle_info["min_height_offset"]
+    cropbox_parameters["max_z"] = vehicle_info["max_height_offset"]
 
     # nodes.append(
     #     ComposableNode(
@@ -184,20 +184,21 @@ def launch_setup(context, *args, **kwargs):
     # )
 
     mirror_info = get_vehicle_mirror_info(context)
-    # cropbox_parameters["min_x"] = mirror_info["min_longitudinal_offset"]
-    # cropbox_parameters["max_x"] = mirror_info["max_longitudinal_offset"]
-    # cropbox_parameters["min_y"] = mirror_info["min_lateral_offset"]
-    # cropbox_parameters["max_y"] = mirror_info["max_lateral_offset"]
-    # cropbox_parameters["min_z"] = mirror_info["min_height_offset"]
-    # cropbox_parameters["max_z"] = mirror_info["max_height_offset"]
+    cropbox_parameters["min_x"] = mirror_info["min_longitudinal_offset"]
+    cropbox_parameters["max_x"] = mirror_info["max_longitudinal_offset"]
+    cropbox_parameters["min_y"] = mirror_info["min_lateral_offset"]
+    cropbox_parameters["max_y"] = mirror_info["max_lateral_offset"]
+    cropbox_parameters["min_z"] = mirror_info["min_height_offset"]
+    cropbox_parameters["max_z"] = mirror_info["max_height_offset"]
 
     # For CUDA Preprocessing Node
-    cropbox_parameters["cropbox.min_x"] = [vehicle_info["min_longitudinal_offset"], mirror_info["min_longitudinal_offset"]]
-    cropbox_parameters["cropbox.max_x"] = [vehicle_info["max_longitudinal_offset"], mirror_info["max_longitudinal_offset"]]
-    cropbox_parameters["cropbox.min_y"] = [vehicle_info["min_lateral_offset"], mirror_info["min_lateral_offset"]]
-    cropbox_parameters["cropbox.max_y"] = [vehicle_info["max_lateral_offset"], mirror_info["max_lateral_offset"]]
-    cropbox_parameters["cropbox.min_z"] = [vehicle_info["min_height_offset"], mirror_info["min_height_offset"]]
-    cropbox_parameters["cropbox.max_z"] = [vehicle_info["max_height_offset"], mirror_info["max_height_offset"]]
+    cropbox_parameters["crop_box.min_x"] = [vehicle_info["min_longitudinal_offset"], mirror_info["min_longitudinal_offset"]]
+    cropbox_parameters["crop_box.max_x"] = [vehicle_info["max_longitudinal_offset"], mirror_info["max_longitudinal_offset"]]
+    cropbox_parameters["crop_box.min_y"] = [vehicle_info["min_lateral_offset"], mirror_info["min_lateral_offset"]]
+    cropbox_parameters["crop_box.max_y"] = [vehicle_info["max_lateral_offset"], mirror_info["max_lateral_offset"]]
+    cropbox_parameters["crop_box.min_z"] = [vehicle_info["min_height_offset"], mirror_info["min_height_offset"]]
+    cropbox_parameters["crop_box.max_z"] = [vehicle_info["max_height_offset"], mirror_info["max_height_offset"]]
+    cropbox_parameters["crop_box.negative"] = [True, True]
 
     # nodes.append(
     #     ComposableNode(
@@ -261,7 +262,7 @@ def launch_setup(context, *args, **kwargs):
                 ("~/input/imu", "/sensing/imu/imu_data"),
                 ("~/output/pointcloud", "pointcloud_before_sync")
             ],
-            parameters=[cuda_pointcloud_preprocessor_node_param]
+            parameters=[cuda_pointcloud_preprocessor_node_param, cropbox_parameters]
         )
     )
 
