@@ -1,0 +1,36 @@
+sensor_kit_base_link:
+  qt128_left_base_link:
+    x: -0.6301
+    y: 0.8946
+    z: 2.9185
+    roll: 0.3980
+    pitch: 0.3979
+    yaw: 2.43
+  qt128_right_base_link:
+    x: -0.6301
+    y: -0.9286
+    z: 2.9185
+    roll: 0.4396
+    pitch: -0.4122
+    yaw: 0.7
+  velodyne_top_base_link:
+    x: 0.887
+    y: 0.019
+    z: 2.9339
+    roll: 0.0
+    pitch: 0.00
+    yaw: 0.0
+  gnss_link:
+    x: -0.1
+    y: 0.0
+    z: 2.9
+    roll: 0.0
+    pitch: 0.0
+    yaw: 0.0
+  imu_link:
+    x: 0.0
+    y: 0.0
+    z: 2.9
+    roll: 0.0
+    pitch: 0.0
+    yaw: 0.0

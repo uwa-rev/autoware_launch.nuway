@@ -1,0 +1,36 @@
+sensor_kit_base_link:
+  camera0/camera_link:
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    roll: 0.0
+    pitch: 0.0
+    yaw: 0.0
+  camera1/camera_link:
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    roll: 0.0
+    pitch: 0.0
+    yaw: 0.0
+  hesai_ot128_top_base_link:
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    roll: 0.0
+    pitch: 0.0
+    yaw: 0.0
+  gnss_ins_link:
+    x: -0.1
+    y: 0.0
+    z: -0.2
+    roll: 3.14159265359
+    pitch: 0.0
+    yaw: -1.52079632679
+  imu_link:
+    x: -0.1
+    y: 0.0
+    z: -0.2
+    roll: 3.14159265359
+    pitch: 0.0
+    yaw: -1.57079632679

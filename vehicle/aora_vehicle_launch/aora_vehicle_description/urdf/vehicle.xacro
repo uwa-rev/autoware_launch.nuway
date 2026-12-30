@@ -1,0 +1,86 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://ros.org/wiki/xacro">
+  <!-- load parameter -->
+  <xacro:property name="vehicle_info" value="${xacro.load_yaml('$(find aora_vehicle_description)/config/vehicle_info.param.yaml')}"/>
+
+  <!-- Truck body (main vehicle) -->
+  <link name="base_link">
+    <inertial>
+      <mass value="1000"/>
+      <inertia ixx="100" ixy="0" ixz="0" iyy="100" iyz="0" izz="100"/>
+    </inertial>
+    <visual>
+      <origin xyz="${vehicle_info['/**']['ros__parameters']['wheel_base']/2.0} 0 0" rpy="0 0 ${pi/2}"/>
+      <geometry>
+        <mesh filename="package://aora_vehicle_description/mesh/truck.fbx" scale="0.0016 0.0016 0.0016"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 ${pi/2}"/>
+      <geometry>
+        <box size="5 2 2.5"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- Front Trailer -->
+  <link name="front_trailer">
+    <inertial>
+      <mass value="500"/>
+      <inertia ixx="50" ixy="0" ixz="0" iyy="50" iyz="0" izz="50"/>
+    </inertial>
+    <visual>
+      <origin xyz="-8 0 0" rpy="0 0 -${pi/2}"/>
+      <geometry>
+        <mesh filename="package://aora_vehicle_description/mesh/front_trailer.fbx" scale="0.01 0.01 0.01"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 -${pi/2}"/>
+      <geometry>
+        <box size="4 2 2.5"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- Rear Trailer -->
+  <link name="rear_trailer">
+    <inertial>
+      <mass value="500"/>
+      <inertia ixx="50" ixy="0" ixz="0" iyy="50" iyz="0" izz="50"/>
+    </inertial>
+    <visual>
+      <origin xyz="-8 0 0" rpy="0 0 -${pi/2}"/>
+      <geometry>
+        <mesh filename="package://aora_vehicle_description/mesh/rear_trailer.fbx" scale="0.01 0.01 0.01"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 -${pi/2}"/>
+      <geometry>
+        <box size="4 2 2.5"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- Joint between Truck and Front Trailer -->
+  <joint name="truck_front_trailer_joint" type="revolute">
+    <parent link="base_link"/>
+    <child link="front_trailer"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.8" upper="0.8" effort="1000" velocity="1.0"/>
+    <dynamics damping="10" friction="5"/>
+  </joint>
+
+  <!-- Joint between Front Trailer and Rear Trailer -->
+  <joint name="front_rear_trailer_joint" type="revolute">
+    <parent link="front_trailer"/>
+    <child link="rear_trailer"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.8" upper="0.8" effort="1000" velocity="1.0"/>
+    <dynamics damping="10" friction="5"/>
+  </joint>
+
+</robot>

@@ -1,0 +1,10 @@
+<launch>
+  <arg name="launch_driver" default="true"/>
+
+  <group if="$(var launch_driver)">
+    <push-ros-namespace namespace="camera"/>
+    <include file="$(find-pkg-share aora_sensor_kit_launch)/launch/camera_container_cam1.launch.py"/>
+
+    <include file="$(find-pkg-share aora_sensor_kit_launch)/launch/camera_container_cam2.launch.py"/>
+  </group>
+</launch>

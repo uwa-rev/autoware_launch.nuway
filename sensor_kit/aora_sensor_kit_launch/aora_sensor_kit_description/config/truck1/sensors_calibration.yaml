@@ -1,0 +1,17 @@
+base_link:
+  sensor_kit_base_link:
+    x: 4.724262
+    y: 0.028749
+    z: 3.386264
+    roll: -0.027502
+    pitch: 0.000718
+    yaw: 1.549777
+  # Composed from the earlier sensor_kit_base_link-relative calibration (x -0.002, y -0.351,
+  # z -0.300, roll 0.660, pitch 0.001, yaw 0.030), so the base_link -> lidar transform is unchanged.
+  hesai_qt128_front_base_link:
+    x: 5.021946854 #5.083253084
+    y: 0.029185887 #0.018993262
+    z: 3.157936484 #3.096030943
+    roll: 0.630878554 #0.632531841
+    pitch: 0.009704314 #0.002542132
+    yaw: 1.566756742 #1.579738223

@@ -1,0 +1,28 @@
+# Temporary mask of the OT128 ghost returns on truck2, so that testing can continue while the
+# sensor fault is being resolved. Remove this file once the sensor is fixed: without it the lidar
+# runs unmasked (see lidar.launch.xml).
+#
+# The ghosts: the lowest channels measure the asphalt ahead 0.4-0.8 m short, with zero intensity,
+# so the points sit 0.15-0.4 m above the ground and obstacle_stop / AEB brake for them. In the
+# 01-10 and 02-10 truck2 bags they are on the lowest ten channels, 118-127 (125 most), spread over
+# the front, and in the driving corridor in 59 % of the frames. Masking only 123-126 or 123-127
+# left ghosts straight ahead. The mask takes channels 112-127 within +-90 deg of straight ahead,
+# wider than the ghosts reach, for margin.
+#
+# What the mask costs: within +-90 deg of straight ahead, this lidar no longer sees the ground
+# from about 7 m in front of the bumper to where channel 111, the lowest one kept, meets it
+# (12.7-14.1 m in the bags), nor the lower part of anything standing in that band. The QT128
+# covers it: in the same bags it has returns on 97 % of the masked ground, less (68 %) at
+# +75..+90 deg to the left. Its far rings come back only partly on some stretches, though: in 16
+# of 36 ten-second windows of the bags its reliable coverage ended short of channel 111, leaving
+# a band of up to 1.7 m that only sparse QT128 returns cover.
+#
+# Azimuth is atan2(y, x) in the hesai_ot128_top frame, counter-clockwise from +x. On truck2 the
+# calibrated yaw of the sensor is 90.0 deg (sensors_calibration.yaml), so its +x points to the
+# truck's left and straight ahead is 270.0 deg here: truck heading +-90 deg -> 180.0 -> 0.0 deg.
+/**:
+  ros__parameters:
+    channel_min: [112]
+    channel_max: [127]
+    azimuth_start_deg: [180.0]
+    azimuth_end_deg: [0.0]

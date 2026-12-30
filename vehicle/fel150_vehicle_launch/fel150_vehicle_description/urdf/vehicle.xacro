@@ -1,0 +1,831 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://ros.org/wiki/xacro">
+  <!-- load parameter -->
+  <xacro:property name="vehicle_info" value="${xacro.load_yaml('$(find fel150_sim_vehicle_description)/config/vehicle_info.param.yaml')}"/>
+  <material name="field_pin">
+    <color rgba="0.46 0.49 0.51 1" />
+  </material>
+  <material name="field_link">
+    <color rgba="0.21 0.235 0.27 1" />
+  </material>
+  <material name="fel150_rim_yellow">
+    <color rgba="0.94 0.64 0.055 1" />
+  </material>
+  <material name="fel150_rubber">
+    <color rgba="0.105 0.115 0.125 1" />
+  </material>
+  <material name="datum_blue">
+    <color rgba="0.28 0.58 0.82 1" />
+  </material>
+  <!-- vehicle body -->
+  <link name="base_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 ${pi / 2.0}"/>
+    </visual>
+  </link>
+  <link name="front_chassis">
+    <visual name="lower_hitch_pin">
+      <origin xyz="0 0 -0.343127496918" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://fel150_sim_vehicle_description/meshes/full_colour_preserved/lower_hitch_pin_blue.dae" />
+      </geometry>
+    </visual>
+    <visual name="upper_hitch_pin">
+      <origin xyz="0 0 0.311968155234" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://fel150_sim_vehicle_description/meshes/full_colour_preserved/upper_hitch_pin_blue.dae" />
+      </geometry>
+    </visual>
+    <collision name="front_left_mudguard_box_1">
+      <origin xyz="1.53074026534 0.931633824028 0.560049674169" rpy="0.0363602786396 -0.00162117570757 1.57079042807" />
+      <geometry>
+        <box size="0.533271078817 0.246224109438 0.036" />
+      </geometry>
+    </collision>
+    <collision name="front_left_mudguard_box_2">
+      <origin xyz="1.20238370669 0.935741976409 0.560969022903" rpy="-0.344438830886 -0.00162117570757 1.57079042807" />
+      <geometry>
+        <box size="0.541486479865 0.361958842814 0.036" />
+      </geometry>
+    </collision>
+    <collision name="front_left_mudguard_box_3">
+      <origin xyz="0.947237624564 0.922084973169 0.354051445029" rpy="-0.725237940412 -0.00162117570757 1.57079042807" />
+      <geometry>
+        <box size="0.5134986 0.343284743073 0.036" />
+      </geometry>
+    </collision>
+    <collision name="front_left_mudguard_box_4">
+      <origin xyz="0.736806289937 0.91895502533 0.112746160578" rpy="-1.10603704994 -0.00162117570757 1.57079042807" />
+      <geometry>
+        <box size="0.506453833809 0.351125982479 0.036" />
+      </geometry>
+    </collision>
+    <collision name="front_left_mudguard_box_5">
+      <origin xyz="0.652612315727 0.914479503898 -0.19883038888" rpy="-1.48683615946 -0.00162117570757 1.57079042807" />
+      <geometry>
+        <box size="0.496491569212 0.25206674288 0.036" />
+      </geometry>
+    </collision>
+    <collision name="front_right_mudguard_box_1">
+      <origin xyz="1.53063771646 -0.939362081104 0.554500741237" rpy="0.0363602786396 -0.00162117570757 1.57079042807" />
+      <geometry>
+        <box size="0.526071154282 0.245682440536 0.036" />
+      </geometry>
+    </collision>
+    <collision name="front_right_mudguard_box_2">
+      <origin xyz="1.20234131574 -0.948189731111 0.558002025161" rpy="-0.344438830886 -0.00162117570757 1.57079042807" />
+      <geometry>
+        <box size="0.543718951766 0.36199125927 0.036" />
+      </geometry>
+    </collision>
+    <collision name="front_right_mudguard_box_3">
+      <origin xyz="0.946933905508 -0.931006165473 0.351377576268" rpy="-0.725237940412 -0.00162117570757 1.57079042807" />
+      <geometry>
+        <box size="0.510024827586 0.343496114443 0.036" />
+      </geometry>
+    </collision>
+    <collision name="front_right_mudguard_box_4">
+      <origin xyz="0.741511227404 -0.920140343838 0.10740020864" rpy="-1.10603704994 -0.00162117570757 1.57079042807" />
+      <geometry>
+        <box size="0.489086696354 0.349202682225 0.036" />
+      </geometry>
+    </collision>
+    <collision name="front_right_mudguard_box_5">
+      <origin xyz="0.663926265536 -0.907097224012 -0.202736552356" rpy="-1.48683615946 -0.00162117570757 1.57079042807" />
+      <geometry>
+        <box size="0.464006978212 0.249046099194 0.036" />
+      </geometry>
+    </collision>
+    <visual name="front_frame_native">
+      <geometry>
+        <mesh filename="package://fel150_sim_vehicle_description/meshes/full_colour_preserved/front_frame_native.dae" />
+      </geometry>
+    </visual>
+    <collision name="front_frame_exact_review_surface">
+      <geometry>
+        <mesh filename="package://fel150_sim_vehicle_description/meshes/fel150_body/front_frame_tilt_mount_collision.stl" />
+      </geometry>
+    </collision>
+    <visual name="native_full_colour_front_chassis">
+      <geometry>
+        <mesh filename="package://fel150_sim_vehicle_description/meshes/full_colour_native/front_chassis.dae" />
+      </geometry>
+    </visual>
+  </link>
+  <joint name="articulation_joint" type="revolute">
+    <origin xyz="1.4988508949 0.0016835544652 0.908179391938" rpy="-0.0015621776004 -0.00774929834545 1.21056689795e-05" />
+    <parent link="base_link" />
+    <child link="front_chassis" />
+    <axis xyz="0 0 1" />
+    <limit lower="-0.698131700798" upper="0.698131700798" effort="0" velocity="0" />
+  </joint>
+  <link name="boom">
+    <visual name="boom_yellow_stripes">
+      <geometry>
+        <mesh filename="package://fel150_sim_vehicle_description/meshes/full_colour_preserved/boom_yellow_stripes_refitted.dae" />
+      </geometry>
+    </visual>
+    <visual name="boom_scan_fitted">
+      <geometry>
+        <mesh filename="package://fel150_sim_vehicle_description/meshes/full_colour_preserved/boom_scan_fitted_native.dae" />
+      </geometry>
+    </visual>
+    <collision name="boom_exact_review_surface">
+      <geometry>
+        <mesh filename="package://fel150_sim_vehicle_description/meshes/field_geometry/boom_scan_fitted_native.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="boom_joint" type="revolute">
+    <origin xyz="0.876765981756 -0.00325633714754 1.00005251554" rpy="0.00156213069494 0.00774930780077 -5.5836411883e-17" />
+    <parent link="front_chassis" />
+    <child link="boom" />
+    <axis xyz="0 -1 0" />
+    <limit lower="-1e-05" upper="1.3726548253900437" effort="0" velocity="0" />
+  </joint>
+  <link name="lift_left_base_mount">
+    <visual name="left_base_reference">
+      <origin xyz="0 0 -0.113647140222" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0396844972038" length="0.012" />
+      </geometry>
+      <material name="datum_blue" />
+    </visual>
+  </link>
+  <joint name="lift_left_base_mount_fixed" type="fixed">
+    <origin xyz="0.809728418352 0.495150803035 0.543479305339" rpy="1.57319741383 0.405178596881 0.000466998872621" />
+    <parent link="front_chassis" />
+    <child link="lift_left_base_mount" />
+  </joint>
+  <link name="lift_right_base_mount">
+    <visual name="right_base_reference">
+      <origin xyz="0 0 0.111595242493" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0394399541335" length="0.012" />
+      </geometry>
+      <material name="datum_blue" />
+    </visual>
+  </link>
+  <joint name="lift_right_base_mount_fixed" type="fixed">
+    <origin xyz="0.808990712811 -0.503109447799 0.542621518559" rpy="1.57319890305 0.406621324903 0.000470770525303" />
+    <parent link="front_chassis" />
+    <child link="lift_right_base_mount" />
+  </joint>
+  <link name="lift_left_rod_mount">
+    <visual name="left_rod_reference">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0590288942813" length="0.012" />
+      </geometry>
+      <material name="datum_blue" />
+    </visual>
+  </link>
+  <joint name="lift_left_rod_mount_fixed" type="fixed">
+    <origin xyz="1.02925675539 0.495849047925 -0.971546163051" rpy="1.57252045798 0.418470602502 0.00139506591542" />
+    <parent link="boom" />
+    <child link="lift_left_rod_mount" />
+  </joint>
+  <link name="lift_right_rod_mount">
+    <visual name="right_rod_reference">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0595185499118" length="0.012" />
+      </geometry>
+      <material name="datum_blue" />
+    </visual>
+  </link>
+  <joint name="lift_right_rod_mount_fixed" type="fixed">
+    <origin xyz="1.02712911683 -0.501515500678 -0.97210693772" rpy="1.57252156676 0.419913332539 0.00139779003252" />
+    <parent link="boom" />
+    <child link="lift_right_rod_mount" />
+  </joint>
+  <link name="rocker_pivot_mount">
+    </link>
+  <joint name="rocker_pivot_mount_fixed" type="fixed">
+    <origin xyz="0.993482777142 0 -0.610666525151" rpy="1.57237182435 0.0132925547523 0.000715383137748" />
+    <parent link="boom" />
+    <child link="rocker_pivot_mount" />
+  </joint>
+  <link name="tilt_cylinder_base_mount">
+    </link>
+  <joint name="tilt_cylinder_base_mount_fixed" type="fixed">
+    <origin xyz="0.924027192336 -0.00814746682293 0.790081018806" rpy="1.57300300231 1.05803162631e-06 -0.000479467786819" />
+    <parent link="front_chassis" />
+    <child link="tilt_cylinder_base_mount" />
+  </joint>
+  <link name="rocker">
+    <visual name="rocker_scan_fitted">
+      <geometry>
+        <mesh filename="package://fel150_sim_vehicle_description/meshes/full_colour_preserved/rocker_scan_fitted_native.dae" />
+      </geometry>
+    </visual>
+    <collision name="rocker_exact_review_surface">
+      <geometry>
+        <mesh filename="package://fel150_sim_vehicle_description/meshes/field_geometry/rocker_scan_fitted_native.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="rocker_joint" type="revolute">
+    <origin xyz="0.993482777142 0 -0.610666525151" rpy="0 0 0" />
+    <parent link="boom" />
+    <child link="rocker" />
+    <axis xyz="0 -1 0" />
+    <limit lower="-1.3058217752365449" upper="1e-05" effort="0" velocity="0" />
+  </joint>
+  <link name="tilt_cylinder_rod_mount">
+    </link>
+  <joint name="tilt_cylinder_rod_mount_fixed" type="fixed">
+    <origin xyz="-0.0638527062144 -0.00408258594656 -0.314232964329" rpy="1.57196841661 -0.0312587604726 -0.000572902714882" />
+    <parent link="rocker" />
+    <child link="tilt_cylinder_rod_mount" />
+  </joint>
+  <link name="rocker_to_tilt_link_mount">
+    </link>
+  <joint name="rocker_to_tilt_link_mount_fixed" type="fixed">
+    <origin xyz="0.111647663295 0 0.64105678109" rpy="1.57196841661 -0.0312587604726 -0.000572902714882" />
+    <parent link="rocker" />
+    <child link="rocker_to_tilt_link_mount" />
+  </joint>
+  <link name="tilt_link">
+    <visual name="tilt_link_scan_fitted">
+      <geometry>
+        <mesh filename="package://fel150_sim_vehicle_description/meshes/full_colour_preserved/tilt_link_scan_fitted_native.dae" />
+      </geometry>
+    </visual>
+    <collision name="tilt_link_exact_review_surface">
+      <geometry>
+        <mesh filename="package://fel150_sim_vehicle_description/meshes/field_geometry/tilt_link_scan_fitted_native.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="tilt_link_joint" type="revolute">
+    <origin xyz="0.111647663295 0 0.64105678109" rpy="0 0 0" />
+    <parent link="rocker" />
+    <child link="tilt_link" />
+    <axis xyz="0 -1 0" />
+    <limit lower="-1e-05" upper="1.2961352220031404" effort="0" velocity="0" />
+  </joint>
+  <link name="tilt_link_front_mount">
+    </link>
+  <joint name="tilt_link_front_mount_fixed" type="fixed">
+    <origin xyz="0.606579654386 0 -0.779875068767" rpy="1.57095947178 0.0241989420458 -0.000844435865056" />
+    <parent link="tilt_link" />
+    <child link="tilt_link_front_mount" />
+  </joint>
+  <link name="short_attachment_survey">
+    <visual name="short_attachment_survey_scan_fitted">
+      <geometry>
+        <mesh filename="package://fel150_sim_vehicle_description/meshes/full_colour_preserved/short_attachment_survey_scan_fitted_native.dae" />
+      </geometry>
+    </visual>
+    <collision name="short_attachment_survey_exact_review_surface">
+      <geometry>
+        <mesh filename="package://fel150_sim_vehicle_description/meshes/field_geometry/short_attachment_survey_scan_fitted_native.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="t_link_joint" type="revolute">
+    <origin xyz="0.606579654386 0 -0.779875068767" rpy="0 0 0" />
+    <parent link="tilt_link" />
+    <child link="short_attachment_survey" />
+    <axis xyz="0 -1 0" />
+    <limit lower="-0.8263650556102389" upper="1e-05" effort="0" velocity="0" />
+  </joint>
+  <link name="short_attachment_front_mount">
+    </link>
+  <joint name="short_attachment_front_mount_fixed" type="fixed">
+    <origin xyz="0.200773635878 0 -0.209260476766" rpy="1.57144454051 -0.00774898843786 -0.000467377581278" />
+    <parent link="short_attachment_survey" />
+    <child link="short_attachment_front_mount" />
+  </joint>
+  <link name="boom_end_attachment_mount">
+    </link>
+  <joint name="boom_end_attachment_mount_fixed" type="fixed">
+    <origin xyz="1.74454225988 0 -1.44030075097" rpy="1.57237182435 0.0132925547523 0.000715383137748" />
+    <parent link="boom" />
+    <child link="boom_end_attachment_mount" />
+  </joint>
+  <link name="boom_pivot_right_pin_cap" />
+  <joint name="boom_pivot_right_pin_cap_fixed" type="fixed">
+    <origin xyz="0.87564713327 -0.623855333681 1.00469005405" rpy="-0.528670840457 0.00220667552006 -1.57127579692" />
+    <parent link="front_chassis" />
+    <child link="boom_pivot_right_pin_cap" />
+  </joint>
+  <link name="rocker_right_pin_cap" />
+  <joint name="rocker_right_pin_cap_fixed" type="fixed">
+    <origin xyz="0.993482777142 -0.198880303017 -0.610666525151" rpy="1.35381251403 0.00157535836703 -1.57010188544" />
+    <parent link="boom" />
+    <child link="rocker_right_pin_cap" />
+  </joint>
+  <link name="lower_hitch_pin_cap" />
+  <joint name="lower_hitch_pin_cap_fixed" type="fixed">
+    <origin xyz="4.33680868994e-19 2.16840434497e-19 -0.329127496918" rpy="-2.18982962073 -1.57079632679 0" />
+    <parent link="front_chassis" />
+    <child link="lower_hitch_pin_cap" />
+  </joint>
+  <link name="rocker_to_tilt_link_right_pin_cap" />
+  <joint name="rocker_to_tilt_link_right_pin_cap_fixed" type="fixed">
+    <origin xyz="0.111647663295 -0.104110856256 0.64105678109" rpy="-0.854287539365 0.00117151723322 -1.57133259738" />
+    <parent link="rocker" />
+    <child link="rocker_to_tilt_link_right_pin_cap" />
+  </joint>
+  <link name="tilt_link_front_right_pin_cap" />
+  <joint name="tilt_link_front_right_pin_cap_fixed" type="fixed">
+    <origin xyz="0.606579654386 -0.153184191765 -0.779875068767" rpy="-0.786230946483 0.000163097224442 -1.57164471021" />
+    <parent link="tilt_link" />
+    <child link="tilt_link_front_right_pin_cap" />
+  </joint>
+  <link name="short_attachment_front_right_pin_cap" />
+  <joint name="short_attachment_front_right_pin_cap_fixed" type="fixed">
+    <origin xyz="0.200773635878 -0.164042793583 -0.209260476766" rpy="2.38730963954 0.000648194254165 -1.57125868142" />
+    <parent link="short_attachment_survey" />
+    <child link="short_attachment_front_right_pin_cap" />
+  </joint>
+  <link name="boom_end_attachment_right_pin_cap" />
+  <joint name="boom_end_attachment_right_pin_cap_fixed" type="fixed">
+    <origin xyz="1.93593280785 -0.521976755238 -1.55002069776" rpy="2.46645158375 0.00157535836703 -1.57010188544" />
+    <parent link="boom" />
+    <child link="boom_end_attachment_right_pin_cap" />
+  </joint>
+  <link name="rear_axle">
+    <visual name="rear_axle_datum">
+      <origin xyz="0 0 0" rpy="-1.58042865633 0 0" />
+      <geometry>
+        <cylinder radius="0.025" length="2.21309902508" />
+      </geometry>
+      <material name="datum_blue" />
+    </visual>
+  </link>
+  <joint name="rear_axle_fixed" type="fixed">
+    <origin xyz="0 0 0.63" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="rear_axle" />
+  </joint>
+  <link name="front_axle" />
+  <joint name="front_axle_fixed" type="fixed">
+    <origin xyz="1.49894833809 -0.00124900002094 -0.289806079887" rpy="0.00156213069494 0.00774930780077 -5.5836411883e-17" />
+    <parent link="front_chassis" />
+    <child link="front_axle" />
+  </joint>
+  <link name="rear_wheel_left">
+    <visual name="tyre">
+      <geometry>
+        <mesh filename="package://fel150_sim_vehicle_description/meshes/full_colour_preserved/fel150_rear_left_tyre.dae" />
+      </geometry>
+    </visual>
+    <visual name="rim">
+      <geometry>
+        <mesh filename="package://fel150_sim_vehicle_description/meshes/full_colour_preserved/fel150_rear_left_rim.dae" />
+      </geometry>
+    </visual>
+    <collision name="loaded_tyre_cylinder">
+      <origin xyz="0 0 0" rpy="0 1.57079632679 0" />
+      <geometry>
+        <cylinder radius="0.61725892" length="0.43860532" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="rear_wheel_left_joint" type="continuous">
+    <origin xyz="0 0.930101235726 0" rpy="0 0 -1.57079632679" />
+    <parent link="rear_axle" />
+    <child link="rear_wheel_left" />
+    <axis xyz="-1 0 0" />
+  </joint>
+  <link name="rear_wheel_right">
+    <visual name="tyre">
+      <geometry>
+        <mesh filename="package://fel150_sim_vehicle_description/meshes/full_colour_preserved/fel150_rear_right_tyre.dae" />
+      </geometry>
+    </visual>
+    <visual name="rim">
+      <geometry>
+        <mesh filename="package://fel150_sim_vehicle_description/meshes/full_colour_preserved/fel150_rear_right_rim.dae" />
+      </geometry>
+    </visual>
+    <collision name="loaded_tyre_cylinder">
+      <origin xyz="0 0 0" rpy="0 1.57079632679 0" />
+      <geometry>
+        <cylinder radius="0.63140295" length="0.43860532" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="rear_wheel_right_joint" type="continuous">
+    <origin xyz="0 -0.930101235726 0" rpy="0 0 -1.57079632679" />
+    <parent link="rear_axle" />
+    <child link="rear_wheel_right" />
+    <axis xyz="-1 0 0" />
+  </joint>
+  <link name="front_wheel_left">
+    <visual name="tyre">
+      <geometry>
+        <mesh filename="package://fel150_sim_vehicle_description/meshes/full_colour_preserved/fel150_front_left_tyre.dae" />
+      </geometry>
+    </visual>
+    <visual name="rim">
+      <geometry>
+        <mesh filename="package://fel150_sim_vehicle_description/meshes/full_colour_preserved/fel150_front_left_rim.dae" />
+      </geometry>
+    </visual>
+    <collision name="loaded_tyre_cylinder">
+      <origin xyz="0 0 0" rpy="0 1.57079632679 0" />
+      <geometry>
+        <cylinder radius="0.64045508" length="0.44023042" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="front_wheel_left_joint" type="continuous">
+    <origin xyz="0 0.930665661487 0" rpy="-5.10380482344e-05 0 -1.57079632679" />
+    <parent link="front_axle" />
+    <child link="front_wheel_left" />
+    <axis xyz="-1 0 0" />
+  </joint>
+  <link name="front_wheel_right">
+    <visual name="tyre">
+      <geometry>
+        <mesh filename="package://fel150_sim_vehicle_description/meshes/full_colour_preserved/fel150_front_right_tyre.dae" />
+      </geometry>
+    </visual>
+    <visual name="rim">
+      <geometry>
+        <mesh filename="package://fel150_sim_vehicle_description/meshes/full_colour_preserved/fel150_front_right_rim.dae" />
+      </geometry>
+    </visual>
+    <collision name="loaded_tyre_cylinder">
+      <origin xyz="0 0 0" rpy="0 1.57079632679 0" />
+      <geometry>
+        <cylinder radius="0.64330068" length="0.43698022" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="front_wheel_right_joint" type="continuous">
+    <origin xyz="0 -0.930665661487 0" rpy="-5.10380482344e-05 0 -1.57079632679" />
+    <parent link="front_axle" />
+    <child link="front_wheel_right" />
+    <axis xyz="-1 0 0" />
+  </joint>
+  <link name="bucket">
+    <visual name="contatore_bucket_shell">
+      <geometry>
+        <mesh filename="package://fel150_sim_vehicle_description/meshes/full_colour_preserved/contatore_bucket_shell_real_rear.dae" />
+      </geometry>
+    </visual>
+    <visual name="bucket_rear_attachment_mounts_native">
+      <geometry>
+        <mesh filename="package://fel150_sim_vehicle_description/meshes/full_colour_preserved/bucket_rear_attachment_mounts_native_real_rear.dae" />
+      </geometry>
+    </visual>
+    <collision name="contatore_bucket_shell_native_review_mesh">
+      <geometry>
+        <mesh filename="package://fel150_sim_vehicle_description/meshes/field_geometry/contatore_bucket_shell_real_rear.stl" />
+      </geometry>
+    </collision>
+    <collision name="bucket_rear_attachment_mounts_native_native_review_mesh">
+      <geometry>
+        <mesh filename="package://fel150_sim_vehicle_description/meshes/field_geometry/bucket_rear_attachment_mounts_native_real_rear.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <joint type="revolute" name="bucket_hinge_joint">
+    <origin xyz="1.93593280785 0 -1.55002069776" rpy="0 0 0" />
+    <parent link="boom" />
+    <child link="bucket" />
+    <axis xyz="0 -1 0" />
+    <limit lower="-2.0989786334139393" upper="1e-05" effort="0" velocity="0" />
+  </joint>
+  <link name="rear_chassis">
+    <collision name="rear_left_mudguard_box_1">
+      <origin xyz="0.849704846076 0.931166260306 0.182953628404" rpy="1.3486635129 0.00963232953943 1.57079632679" />
+      <geometry>
+        <box size="0.481964768587 0.169843837018 0.036" />
+      </geometry>
+    </collision>
+    <collision name="rear_left_mudguard_box_2">
+      <origin xyz="0.821015223826 0.941400578464 0.39785694702" rpy="1.11066406945 0.00963232953943 1.57079632679" />
+      <geometry>
+        <box size="0.498292480205 0.243227007873 0.036" />
+      </geometry>
+    </collision>
+    <collision name="rear_left_mudguard_box_3">
+      <origin xyz="0.7530615304 0.948421232671 0.62278717925" rpy="0.872664625997 0.00963232953943 1.57079632679" />
+      <geometry>
+        <box size="0.508 0.259070605763 0.036" />
+      </geometry>
+    </collision>
+    <collision name="rear_left_mudguard_box_4">
+      <origin xyz="0.611472112547 0.953027389406 0.821341960706" rpy="0.634665182543 0.00963232953943 1.57079632679" />
+      <geometry>
+        <box size="0.513386855083 0.270600004961 0.036" />
+      </geometry>
+    </collision>
+    <collision name="rear_left_mudguard_box_5">
+      <origin xyz="0.412899768229 0.956851575873 0.97657916809" rpy="0.39666573909 0.00963232953943 1.57079632679" />
+      <geometry>
+        <box size="0.518044327573 0.202305242526 0.036" />
+      </geometry>
+    </collision>
+    <collision name="rear_right_mudguard_box_1">
+      <origin xyz="0.837413590689 -0.927916734415 0.198085251052" rpy="1.3486635129 0.00963232953943 1.57079632679" />
+      <geometry>
+        <box size="0.483742691756 0.167838471575 0.036" />
+      </geometry>
+    </collision>
+    <collision name="rear_right_mudguard_box_2">
+      <origin xyz="0.807588282999 -0.919022727532 0.409122829736" rpy="1.11066406945 0.00963232953943 1.57079632679" />
+      <geometry>
+        <box size="0.470021007324 0.239492569856 0.036" />
+      </geometry>
+    </collision>
+    <collision name="rear_right_mudguard_box_3">
+      <origin xyz="0.734806713773 -0.924428200885 0.625509319593" rpy="0.872664625997 0.00963232953943 1.57079632679" />
+      <geometry>
+        <box size="0.485 0.253116094043 0.036" />
+      </geometry>
+    </collision>
+    <collision name="rear_right_mudguard_box_4">
+      <origin xyz="0.599549623293 -0.928185719049 0.823269457316" rpy="0.634665182543 0.00963232953943 1.57079632679" />
+      <geometry>
+        <box size="0.496324410421 0.265674387526 0.036" />
+      </geometry>
+    </collision>
+    <collision name="rear_right_mudguard_box_5">
+      <origin xyz="0.411266099361 -0.937530380159 0.990926667349" rpy="0.39666573909 0.00963232953943 1.57079632679" />
+      <geometry>
+        <box size="0.518242674681 0.201782994933 0.036" />
+      </geometry>
+    </collision>
+    <collision name="left_access_steps_box_1">
+      <origin xyz="1.0881382697 1.07955929841 -0.244703395004" rpy="0 0 -1.60539791772" />
+      <geometry>
+        <box size="0.153 0.352 0.037" />
+      </geometry>
+    </collision>
+    <collision name="left_access_steps_box_2">
+      <origin xyz="1.0848421661 1.04215093436 0.0562966049957" rpy="0 0 -1.60539791772" />
+      <geometry>
+        <box size="0.146 0.376 0.035" />
+      </geometry>
+    </collision>
+    <collision name="left_access_steps_box_3">
+      <origin xyz="1.08405801891 0.9761385483 0.337296604996" rpy="0 0 -1.60539791772" />
+      <geometry>
+        <box size="0.146 0.373 0.036" />
+      </geometry>
+    </collision>
+    <collision name="left_access_steps_box_4">
+      <origin xyz="1.05916907837 0.921967147738 0.643296604996" rpy="0 0 -1.60539791772" />
+      <geometry>
+        <box size="0.126 0.431 0.028" />
+      </geometry>
+    </collision>
+    <collision name="right_access_steps_box_1">
+      <origin xyz="1.06791379638 -1.0945424059 -0.219703395004" rpy="0 0 -1.60539791772" />
+      <geometry>
+        <box size="0.144 0.352 0.034" />
+      </geometry>
+    </collision>
+    <collision name="right_access_steps_box_2">
+      <origin xyz="1.069557044 -1.04707083823 0.179296604996" rpy="0 0 -1.60539791772" />
+      <geometry>
+        <box size="0.153 0.374 0.038" />
+      </geometry>
+    </collision>
+    <collision name="right_access_steps_box_3">
+      <origin xyz="1.06149840997 -1.00526702958 0.565296604996" rpy="0 0 -1.60539791772" />
+      <geometry>
+        <box size="0.132 0.395 0.027" />
+      </geometry>
+    </collision>
+    <collision name="exhaust_box_1">
+      <origin xyz="-0.733833975934 0.0134517118424 1.895296605" rpy="0 0 -1.60539791772" />
+      <geometry>
+        <box size="0.276 0.215 0.152" />
+      </geometry>
+    </collision>
+    <collision name="exhaust_box_2">
+      <origin xyz="-0.785837444704 0.0142512341293 2.057296605" rpy="0 0 -1.60539791772" />
+      <geometry>
+        <box size="0.255 0.209 0.188" />
+      </geometry>
+    </collision>
+    <collision name="exhaust_box_3">
+      <origin xyz="-0.843422185781 0.0272511416328 2.165296605" rpy="0 0 -1.60539791772" />
+      <geometry>
+        <box size="0.236 0.171 0.058" />
+      </geometry>
+    </collision>
+    <collision name="roof_skin_box_1">
+      <origin xyz="1.14953966468 0.00357312876804 2.26850428598" rpy="0.0173258072932 0.00260136094221 -1.57263647177" />
+      <geometry>
+        <box size="1.625 1.479 0.0708986421974" />
+      </geometry>
+    </collision>
+    <collision name="rear_frame_box_1">
+      <origin xyz="-0.696883028925 0.0692067790124 0.190296604996" rpy="0 0 -1.60539791772" />
+      <geometry>
+        <box size="1.07 2.38 0.695" />
+      </geometry>
+    </collision>
+    <collision name="engine_hood_box_1">
+      <origin xyz="-0.699270062311 0.000248080709647 1.205296605" rpy="0 0 -1.60539791772" />
+      <geometry>
+        <box size="1.05 1.6 0.97" />
+      </geometry>
+    </collision>
+    <collision name="cab_shell_box_1">
+      <origin xyz="1.12502576826 0.00614066504816 1.619296605" rpy="0 0 -1.60539791772" />
+      <geometry>
+        <box size="1.51 1.16 1.375" />
+      </geometry>
+    </collision>
+    <collision name="air_intake_box_1">
+      <origin xyz="0.111613489711 -0.624177947783 1.645296605" rpy="0 0 -1.60539791772" />
+      <geometry>
+        <box size="0.23 0.23 0.69" />
+      </geometry>
+    </collision>
+    <visual name="cab_mirror_left_housing">
+      <geometry>
+        <mesh filename="package://fel150_sim_vehicle_description/meshes/full_colour_preserved/cab_mirror_left_housing.dae" />
+      </geometry>
+    </visual>
+    <visual name="cab_mirror_left_upper">
+      <geometry>
+        <mesh filename="package://fel150_sim_vehicle_description/meshes/full_colour_preserved/cab_mirror_left_upper.dae" />
+      </geometry>
+    </visual>
+    <visual name="cab_mirror_left_lower">
+      <geometry>
+        <mesh filename="package://fel150_sim_vehicle_description/meshes/full_colour_preserved/cab_mirror_left_lower.dae" />
+      </geometry>
+    </visual>
+    <visual name="cab_mirror_right_housing">
+      <geometry>
+        <mesh filename="package://fel150_sim_vehicle_description/meshes/full_colour_preserved/cab_mirror_right_housing.dae" />
+      </geometry>
+    </visual>
+    <visual name="cab_mirror_right_upper">
+      <geometry>
+        <mesh filename="package://fel150_sim_vehicle_description/meshes/full_colour_preserved/cab_mirror_right_upper.dae" />
+      </geometry>
+    </visual>
+    <visual name="cab_mirror_right_lower">
+      <geometry>
+        <mesh filename="package://fel150_sim_vehicle_description/meshes/full_colour_preserved/cab_mirror_right_lower.dae" />
+      </geometry>
+    </visual>
+    <visual name="native_full_colour_rear_chassis">
+      <geometry>
+        <mesh filename="package://fel150_sim_vehicle_description/meshes/full_colour_native/rear_chassis.dae" />
+      </geometry>
+    </visual>
+    <visual name="registered_curved_front_windscreen">
+      <geometry>
+        <mesh filename="package://fel150_sim_vehicle_description/meshes/full_colour_native/front_windscreen.dae" />
+      </geometry>
+    </visual>
+  </link>
+  <joint name="rear_chassis_fixed" type="fixed">
+    <parent link="base_link" />
+    <child link="rear_chassis" />
+    <origin xyz="0 0 0.63" rpy="0 0 0" />
+  </joint>
+  <link name="tp_forward_links">
+    <visual name="tp_forward_links_scan_fitted">
+      <geometry>
+        <mesh filename="package://fel150_sim_vehicle_description/meshes/full_colour_preserved/tp_forward_links_scan_fitted_native.dae" />
+      </geometry>
+    </visual>
+    <collision name="tp_forward_links_exact_review_surface">
+      <geometry>
+        <mesh filename="package://fel150_sim_vehicle_description/meshes/field_geometry/tp_forward_links_scan_fitted_native.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="tp_forward_link_joint" type="revolute">
+    <origin xyz="1.74454225988 0 -1.44030075097" rpy="0 0 0" />
+    <parent link="boom" />
+    <child link="tp_forward_links" />
+    <axis xyz="0 -1 0" />
+    <limit lower="-1.6069114658477892" upper="1e-05" effort="0" velocity="0" />
+  </joint>
+  <link name="tp_forward_link_upper_pin" />
+  <joint name="tp_forward_link_upper_pin_fixed" type="fixed">
+    <origin xyz="0.167941470819 0 0.481555461374" rpy="1.23523737748 -6.44521444912e-05 -1.57098113691" />
+    <parent link="tp_forward_links" />
+    <child link="tp_forward_link_upper_pin" />
+  </joint>
+  <link name="short_link_third_eye_pin" />
+  <joint name="short_link_third_eye_pin_fixed" type="fixed">
+    <origin xyz="0.384239199698 0 -0.400481257259" rpy="1.19957501765 0.000648194254165 -1.57125868142" />
+    <parent link="short_attachment_survey" />
+    <child link="short_link_third_eye_pin" />
+  </joint>
+  <link name="bucket_centre_clevis_pin" />
+  <joint name="bucket_centre_clevis_pin_fixed" type="fixed">
+    <origin xyz="0.160016486669 0 0.400054627671" rpy="1.19957501764 0.000648194259152 -1.57125868143" />
+    <parent link="bucket" />
+    <child link="bucket_centre_clevis_pin" />
+  </joint>
+  <link name="field_pivot_a" />
+  <joint name="field_pivot_a_fixed" type="fixed">
+    <origin xyz="-2.73114864058e-13 -1.05677185752e-14 -4.84523532407e-12" rpy="4.99599202278e-15 4.4408920985e-16 -1.29001992216e-18" />
+    <parent link="boom" />
+    <child link="field_pivot_a" />
+  </joint>
+  <link name="field_pivot_b" />
+  <joint name="field_pivot_b_fixed" type="fixed">
+    <origin xyz="2.23376872555e-12 -2.86159068334e-15 -3.52701201578e-12" rpy="4.99599202278e-15 4.4408920985e-16 -1.29001992216e-18" />
+    <parent link="bucket" />
+    <child link="field_pivot_b" />
+  </joint>
+  <link name="field_pivot_c" />
+  <joint name="field_pivot_c_fixed" type="fixed">
+    <origin xyz="2.00461869326e-12 -3.40700743859e-15 -3.16321968619e-12" rpy="4.99599202278e-15 4.4408920985e-16 -1.29001992216e-18" />
+    <parent link="tp_forward_links" />
+    <child link="field_pivot_c" />
+  </joint>
+  <link name="field_pivot_d" />
+  <joint name="field_pivot_d_fixed" type="fixed">
+    <origin xyz="0.167941470821 -5.80211507752e-15 0.481555461371" rpy="4.99599202278e-15 4.4408920985e-16 -1.29001992216e-18" />
+    <parent link="tp_forward_links" />
+    <child link="field_pivot_d" />
+  </joint>
+  <link name="field_pivot_e" />
+  <joint name="field_pivot_e_fixed" type="fixed">
+    <origin xyz="1.79412040779e-13 -6.8425586961e-15 -5.28921351162e-12" rpy="4.99599202278e-15 4.4408920985e-16 -1.29001992216e-18" />
+    <parent link="short_attachment_survey" />
+    <child link="field_pivot_e" />
+  </joint>
+  <link name="field_pivot_f" />
+  <joint name="field_pivot_f_fixed" type="fixed">
+    <origin xyz="0.160016486671 -4.85136487434e-15 0.400054627668" rpy="4.99599202278e-15 4.4408920985e-16 -1.29001992216e-18" />
+    <parent link="bucket" />
+    <child link="field_pivot_f" />
+  </joint>
+  <link name="field_pivot_g" />
+  <joint name="field_pivot_g_fixed" type="fixed">
+    <origin xyz="-2.60236276972e-13 -1.07202822588e-14 -5.22848431217e-12" rpy="4.99599202278e-15 4.4408920985e-16 -1.29001992216e-18" />
+    <parent link="tilt_link" />
+    <child link="field_pivot_g" />
+  </joint>
+  <link name="field_pivot_h" />
+  <joint name="field_pivot_h_fixed" type="fixed">
+    <origin xyz="2.24709140184e-13 -7.5320088608e-15 -4.76263473104e-12" rpy="4.99599202278e-15 4.4408920985e-16 -1.29001992216e-18" />
+    <parent link="rocker" />
+    <child link="field_pivot_h" />
+  </joint>
+  <link name="field_t_link_d" />
+  <joint name="field_t_link_d_fixed" type="fixed">
+    <origin xyz="0.200773635878 -5.80211507752e-15 -0.209260476771" rpy="4.99599202278e-15 4.4408920985e-16 -1.29001992216e-18" />
+    <parent link="short_attachment_survey" />
+    <child link="field_t_link_d" />
+  </joint>
+  <link name="field_t_link_f" />
+  <joint name="field_t_link_f_fixed" type="fixed">
+    <origin xyz="0.384239199698 -4.85136487434e-15 -0.400481257264" rpy="4.99599202278e-15 4.4408920985e-16 -1.29001992216e-18" />
+    <parent link="short_attachment_survey" />
+    <child link="field_t_link_f" />
+  </joint>
+  <link name="field_tilt_link_e" />
+  <joint name="field_tilt_link_e_fixed" type="fixed">
+    <origin xyz="0.606579654386 -6.8425586961e-15 -0.779875068772" rpy="4.99599202278e-15 4.4408920985e-16 -1.29001992216e-18" />
+    <parent link="tilt_link" />
+    <child link="field_tilt_link_e" />
+  </joint>
+  <link name="ground_datum" />
+  <joint name="ground_datum_fixed" type="fixed">
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="ground_datum" />
+  </joint>
+  <link name="field_b_left_arm_midplane" />
+  <joint name="field_b_left_arm_midplane_fixed" type="fixed">
+    <origin xyz="1.93593280785 0.5 -1.55002069776" rpy="4.99599202278e-15 4.4408920985e-16 -1.29001992216e-18" />
+    <parent link="boom" />
+    <child link="field_b_left_arm_midplane" />
+  </joint>
+  <link name="field_b_left_bucket_midplane" />
+  <joint name="field_b_left_bucket_midplane_fixed" type="fixed">
+    <origin xyz="2.23376872555e-12 0.5 -3.52451401398e-12" rpy="4.99599202278e-15 4.4408920985e-16 -1.29001992216e-18" />
+    <parent link="bucket" />
+    <child link="field_b_left_bucket_midplane" />
+  </joint>
+  <link name="field_b_right_arm_midplane" />
+  <joint name="field_b_right_arm_midplane_fixed" type="fixed">
+    <origin xyz="1.93593280785 -0.5 -1.55002069776" rpy="4.99599202278e-15 4.4408920985e-16 -1.29001992216e-18" />
+    <parent link="boom" />
+    <child link="field_b_right_arm_midplane" />
+  </joint>
+  <link name="field_b_right_bucket_midplane" />
+  <joint name="field_b_right_bucket_midplane_fixed" type="fixed">
+    <origin xyz="2.23376872555e-12 -0.5 -3.52945450643e-12" rpy="4.99599202278e-15 4.4408920985e-16 -1.29001992216e-18" />
+    <parent link="bucket" />
+    <child link="field_b_right_bucket_midplane" />
+  </joint>
+  <link name="bucket_tip" />
+  <joint name="bucket_tip_joint" type="fixed">
+    <origin xyz="1.9962262782335 -1.1601187687407e-15 -0.36497930224485" rpy="4.9745632650045e-15 0.023772647977937 1.1695833966292e-16" />
+    <parent link="bucket" />
+    <child link="bucket_tip" />
+  </joint>
+</robot>

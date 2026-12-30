@@ -53,6 +53,7 @@ def get_vehicle_info(context):
     p["max_lateral_offset"] = gp["wheel_tread"] / 2.0 + gp["left_overhang"]
     p["min_height_offset"] = 0.0
     p["max_height_offset"] = gp["vehicle_height"]
+    p["is_articulation_body"] = gp["is_articulation_body"]
     return p
 
 
@@ -141,6 +142,7 @@ def launch_setup(context, *args, **kwargs):
                         "packet_mtu_size",
                         "setup_sensor",
                         "udp_only",
+                        "multicast_ip"
                     ),
                 },
             ],
@@ -200,6 +202,18 @@ def launch_setup(context, *args, **kwargs):
     cropbox_parameters["crop_box.max_z"] = [vehicle_info["max_height_offset"], mirror_info["max_height_offset"]]
     cropbox_parameters["crop_box.negative"] = [True, True]
 
+    cropbox_parameters["articulated_crop_box.enable"] = vehicle_info["is_articulation_body"]
+
+    if (cropbox_parameters["articulated_crop_box.enable"]):
+        cropbox_parameters["articulated_crop_box.min_x"] = 0.0
+        cropbox_parameters["articulated_crop_box.min_y"] = -1.5
+        cropbox_parameters["articulated_crop_box.min_z"] = 0.0
+        cropbox_parameters["articulated_crop_box.max_x"] = 4.3
+        cropbox_parameters["articulated_crop_box.max_y"] = 1.5
+        cropbox_parameters["articulated_crop_box.max_z"] = 4.0
+        cropbox_parameters["articulated_crop_box.pivot_x"] = 1.4989
+        # cropbox_parameters["articulated_crop_box.pivot_y"] = 0.5
+
     # nodes.append(
     #     ComposableNode(
     #         package="autoware_pointcloud_preprocessor",
@@ -253,13 +267,14 @@ def launch_setup(context, *args, **kwargs):
     # For CUDA Preprocessing Node
     nodes.append(
         ComposableNode(
-            package="autoware_cuda_pointcloud_preprocessor",
+            package="aora_cuda_pointcloud_preprocessor",
             plugin="autoware::cuda_pointcloud_preprocessor::CudaPointcloudPreprocessorNode",
             name="cuda_pointcloud_preprocessor",
             remappings=[
                 ("~/input/pointcloud", "pointcloud_raw_ex"),
                 ("~/input/twist", "sensing/vehicle_velocity_converter/twist_with_covariance"),
                 ("~/input/imu", "/sensing/imu/imu_data"),
+                ("~/input/steering", "/vehicle/status/steering_status"),
                 ("~/output/pointcloud", "pointcloud_before_sync")
             ],
             parameters=[cuda_pointcloud_preprocessor_node_param, cropbox_parameters]
@@ -347,6 +362,7 @@ def generate_launch_description():
     )
 
     add_launch_arg("udp_only", "False", "use UDP only")
+    add_launch_arg("multicast_ip", "255.255.255.255", "multicast_ip")
 
     set_container_executable = SetLaunchConfiguration(
         "container_executable",
